@@ -1,0 +1,21 @@
+[project]
+name = "thesis"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "NEZuko1337",email = "zuko13371@yandex.ru"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0.0"
+dependencies = [
+    "langgraph (>=1.1.2,<2.0.0)",
+    "langchain[openai] (>=1.2.12,<2.0.0)",
+    "langchain-community (>=0.4.1,<0.5.0)",
+    "langchain-text-splitters (>=1.1.1,<2.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
