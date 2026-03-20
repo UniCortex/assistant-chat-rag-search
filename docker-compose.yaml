@@ -1,0 +1,27 @@
+name: assistant-chat-rag-search
+
+services:
+  rag-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: assistant-rag-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: ["python", "-m", "app.run"]
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+      - rag-cache:/app/.vector_cache
+    networks:
+      - assistant-net
+
+networks:
+  assistant-net:
+    external: true
+    name: assistant-net
+
+volumes:
+  rag-cache:
