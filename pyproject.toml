@@ -59,6 +59,7 @@ line-length = 156
 python_version = "3.13"
 strict = true
 ignore_missing_imports = true
+disable_error_code = ["import-untyped"]
 mypy_path = "src"
 explicit_package_bases = true
 
