@@ -4,7 +4,7 @@ install:
 	poetry install --extras dev
 
 knowledge-check:
-	PYTHONPATH=src poetry run python -c "from collections import Counter; from pathlib import Path; from app.infrastructure.knowledge.loader import load_knowledge_documents; docs = load_knowledge_documents(str(Path('knowledge'))); c = Counter(d.source_file for d in docs); print(f'knowledge/*.yaml -> {len(docs)} documents'); [print(f'  {k}: {v}') for k, v in sorted(c.items())]"
+	poetry run python -c "import sys; from collections import Counter; from pathlib import Path; sys.path.insert(0, 'src'); from app.infrastructure.knowledge.loader import load_knowledge_documents; docs = load_knowledge_documents(str(Path('knowledge'))); c = Counter(d.source_file for d in docs); print(f'knowledge/*.yaml -> {len(docs)} documents'); [print(f'  {k}: {v}') for k, v in sorted(c.items())]"
 
 run:
 	PYTHONPATH=src poetry run python -m app.run
